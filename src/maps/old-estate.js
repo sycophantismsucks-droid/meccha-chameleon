@@ -10,8 +10,7 @@ export function buildOldEstate(scene){
   box(cx,-.22,cz,w,.4,d,mat(floor,0x76664e),false);
   const t=.32,h=5.5;
   // Four walls; door gaps face the central hall.
-  box(cx-w/2, h/2,cz,t,h,d,mat(wall,0xc0b69c),false);
-  box(cx+w/2, h/2,cz,t,h,d,mat(wall,0xc0b69c),false);
+  for(const sx of [cx-w/2,cx+w/2]){box(sx,h/2,cz-7,t,h,8,mat(wall,0xc0b69c),false);box(sx,h/2,cz+7,t,h,8,mat(wall,0xc0b69c),false);box(sx,4.95,cz,t,1.3,5.8,mat(wall,0xc0b69c),false);}
   box(cx,h/2,cz-d/2,w,h,t,mat(wall,0xc0b69c),false);
   // open side on the hall-facing side
   box(cx-w*.34,h/2,cz+d/2,w*.32,h,t,mat(wall,0xc0b69c),false);
@@ -21,8 +20,7 @@ export function buildOldEstate(scene){
  }
  // Main hall: open front, rear fireplace, window wall and a large patterned rug.
  box(0,-.22,0,28,.4,22,mat('oak',0x79694f),false);
- box(-14,2.8,0,.35,5.6,22,mat('plaster',0xc6bda6),false);
- box(14,2.8,0,.35,5.6,22,mat('plaster',0xc6bda6),false);
+ for(const x of [-14,14]){box(x,2.8,-7,.35,5.6,8,mat('plaster',0xc6bda6),false);box(x,2.8,7,.35,5.6,8,mat('plaster',0xc6bda6),false);box(x,4.95,0,.35,1.3,5.8,mat('plaster',0xc6bda6),false);}
  box(0,2.8,-11,28,5.6,.35,mat('plaster',0xc6bda6),false);
  box(0,5.7,0,28,.3,22,mat('ceiling',0x615746),false);
  for(let x=-12;x<=12;x+=4){box(x,2.8,-10.75,.18,5.2,.25,mat('trim',0x594632));box(x,5.35,-10.7,3.8,.22,.4,mat('trim',0x594632));}
