@@ -1,54 +1,21 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#11130f">
-  <title>MECCHA CHAMELEON — Mansion Prototype</title>
-  <link rel="stylesheet" href="./style.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11130f">
+<title>Meccha Chameleon — The Old Estate</title><link rel="stylesheet" href="./style.css">
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
-  <div id="game"></div>
-  <div class="topbar">
-    <a class="brand" href="./">MECCHA <span>CHAMELEON</span></a>
-    <div class="phase"><i></i> PROTOTYPE · FREE ROAM</div>
-    <div class="top-right"><span id="fps">3D WORLD</span><button id="helpBtn">CONTROLS</button></div>
-  </div>
-  <section class="intro" id="intro">
-    <div class="eyebrow">LOCATION 01 / THE OLD ESTATE</div>
-    <h1>Blend in.<br><em>Disappear.</em></h1>
-    <p>A 3D hide-and-seek playground. Explore the mansion and paint your chameleon to match its surroundings.</p>
-    <button id="playBtn">ENTER THE MANSION <b>↗</b></button>
-    <small>Best played on desktop · WASD to move · Mouse to look</small>
-  </section>
-  <aside class="paint-panel" id="paintPanel">
-    <div class="panel-head"><span>CAMOUFLAGE KIT</span><span class="live-dot"></span></div>
-    <p class="hint">Choose a pigment, then paint directly onto your character.</p>
-    <div class="swatches" id="swatches">
-      <button data-color="#6c7952" style="--swatch:#6c7952" aria-label="Moss"></button>
-      <button data-color="#9a8060" style="--swatch:#9a8060" aria-label="Sand"></button>
-      <button data-color="#555b60" style="--swatch:#555b60" aria-label="Stone"></button>
-      <button data-color="#a34f38" style="--swatch:#a34f38" aria-label="Terracotta"></button>
-      <button data-color="#d0c6a9" style="--swatch:#d0c6a9" aria-label="Ivory"></button>
-      <button data-color="#344b42" style="--swatch:#344b42" aria-label="Deep green"></button>
-      <button data-color="#b4a16c" style="--swatch:#b4a16c" aria-label="Ochre"></button>
-      <button data-color="#34343b" style="--swatch:#34343b" aria-label="Charcoal"></button>
-    </div>
-    <label class="brush-label" for="brush">BRUSH SIZE <output id="brushValue">18</output></label>
-    <input id="brush" type="range" min="6" max="48" value="18">
-    <button class="reset-paint" id="resetPaint">RESET PAINT ↺</button>
-    <div class="panel-foot">PAINT MODE <span>● READY</span></div>
-  </aside>
-  <div class="bottom-hud" id="bottomHud">
-    <div class="key-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE</span></div>
-    <div class="key-group"><kbd>SHIFT</kbd><span>SPRINT</span></div>
-    <div class="key-group"><kbd>SPACE</kbd><span>JUMP</span></div>
-    <div class="key-group"><kbd>DRAG</kbd><span>PAINT CHARACTER</span></div>
-  </div>
-  <div class="notice" id="notice">Click and drag over your character to paint.</div>
-  <div class="help-modal" id="helpModal">
-    <div class="help-card"><button class="close" id="closeHelp">×</button><div class="eyebrow">FIELD GUIDE</div><h2>How to play</h2><p><b>W A S D</b> — Move around the mansion</p><p><b>Mouse</b> — Look around (click the world first)</p><p><b>Shift</b> — Sprint &nbsp; <b>Space</b> — Jump</p><p><b>Paint panel</b> — Pick a colour, then drag across your character to camouflage it.</p><p class="muted">This is the first playable environment prototype. Multiplayer rounds, seekers and additional maps come next.</p></div>
-  </div>
-  <script type="module" src="./src/game.js"></script>
-</body>
-</html>
+<div id="game"></div>
+<header class="topbar"><a class="brand" href="./">MECCHA <span>CHAMELEON</span></a><div class="phase"><i></i><span id="phaseLabel">ONLINE PLAYGROUND</span></div><div class="top-right"><span id="connection">OFFLINE</span><button id="helpBtn">HOW TO PLAY</button></div></header>
+<section class="intro" id="intro"><div class="eyebrow">LOCATION 01 / THE OLD ESTATE</div><h1>Blend in.<br><em>Disappear.</em></h1><p>A multiplayer camouflage hide-and-seek game. Paint your chameleon, find a hiding spot, and try not to get caught.</p><div class="entry-actions"><button id="createBtn" class="primary">CREATE ROOM <b>↗</b></button><button id="joinToggle" class="secondary">JOIN A ROOM</button></div><div class="join-row" id="joinRow"><input id="roomInput" maxlength="6" placeholder="ROOM CODE" autocomplete="off"><button id="joinBtn">JOIN</button></div><small>Best played on desktop · WASD to move · Mouse to look</small><p class="error" id="entryError"></p></section>
+<section class="lobby panel" id="lobby"><div class="panel-head"><span>ROOM LOBBY</span><span class="live-dot"></span></div><div class="room-code-label">ROOM CODE</div><div class="room-code" id="roomCode">------ <button id="copyCode">COPY</button></div><div class="players-title">PLAYERS <span id="playerCount">1/8</span></div><div id="playerList" class="player-list"></div><div class="lobby-actions"><button id="startRound" class="primary">START GAME</button><button id="leaveRoom" class="secondary">LEAVE</button></div><p class="tiny" id="lobbyHint">Share the code in your Free4Talk room. Waiting for players…</p></section>
+<aside class="paint-panel" id="paintPanel"><div class="panel-head"><span>CAMOUFLAGE KIT</span><span class="live-dot"></span></div><p class="hint">Choose a pigment, then paint your chameleon.</p><div class="swatches" id="swatches">
+<button data-color="#6c7952" style="--swatch:#6c7952" aria-label="Moss"></button><button data-color="#9a8060" style="--swatch:#9a8060" aria-label="Sand"></button><button data-color="#555b60" style="--swatch:#555b60" aria-label="Stone"></button><button data-color="#a34f38" style="--swatch:#a34f38" aria-label="Terracotta"></button><button data-color="#d0c6a9" style="--swatch:#d0c6a9" aria-label="Ivory"></button><button data-color="#344b42" style="--swatch:#344b42" aria-label="Deep green"></button><button data-color="#b4a16c" style="--swatch:#b4a16c" aria-label="Ochre"></button><button data-color="#34343b" style="--swatch:#34343b" aria-label="Charcoal"></button></div><label class="brush-label" for="brush">BRUSH SIZE <output id="brushValue">18</output></label><input id="brush" type="range" min="6" max="48" value="18"><button class="reset-paint" id="resetPaint">RESET PAINT ↺</button><div class="panel-foot">PAINT MODE <span>● READY</span></div></aside>
+<section class="round-hud" id="roundHud"><div><small>YOUR ROLE</small><strong id="roleText">HIDER</strong></div><div><small>ROUND</small><strong id="roundText">01</strong></div><div><small>TIME LEFT</small><strong id="timerText">00:45</strong></div><div><small>PLAYERS LEFT</small><strong id="aliveText">0</strong></div></section>
+<div class="bottom-hud" id="bottomHud"><div class="key-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE</span></div><div class="key-group"><kbd>SHIFT</kbd><span>SPRINT</span></div><div class="key-group"><kbd>SPACE</kbd><span>JUMP</span></div><div class="key-group"><kbd>DRAG</kbd><span>PAINT</span></div><div class="key-group"><kbd>ESC</kbd><span>RELEASE MOUSE</span></div></div>
+<div class="notice" id="notice"></div><div class="toast" id="toast"></div>
+<div class="modal" id="helpModal"><div class="modal-card"><button class="close" id="closeHelp">×</button><div class="eyebrow">FIELD GUIDE</div><h2>How to play</h2><p><b>Hiders:</b> You have 45 seconds to paint yourself and find a hiding spot. Stay still and blend into the room.</p><p><b>Seeker:</b> Find the other chameleons before the 3-minute search timer ends. Get close and press <b>E</b> to catch one.</p><p><b>WASD</b> move · <b>Mouse</b> look · <b>Shift</b> sprint · <b>Space</b> jump · <b>E</b> catch</p><p class="muted">The room creator hosts the match. Keep their tab open until the round ends.</p></div></div>
+<div class="result-modal" id="resultModal"><div class="modal-card"><div class="eyebrow">ROUND COMPLETE</div><h2 id="resultTitle">Hiders win!</h2><p id="resultDetail"></p><button id="nextRound" class="primary">BACK TO LOBBY</button></div></div>
+<script type="module" src="./src/game.js"></script>
+</body></html>
