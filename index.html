@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#11130f">
+  <title>MECCHA CHAMELEON — Mansion Prototype</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="game"></div>
+  <div class="topbar">
+    <a class="brand" href="./">MECCHA <span>CHAMELEON</span></a>
+    <div class="phase"><i></i> PROTOTYPE · FREE ROAM</div>
+    <div class="top-right"><span id="fps">3D WORLD</span><button id="helpBtn">CONTROLS</button></div>
+  </div>
+  <section class="intro" id="intro">
+    <div class="eyebrow">LOCATION 01 / THE OLD ESTATE</div>
+    <h1>Blend in.<br><em>Disappear.</em></h1>
+    <p>A 3D hide-and-seek playground. Explore the mansion and paint your chameleon to match its surroundings.</p>
+    <button id="playBtn">ENTER THE MANSION <b>↗</b></button>
+    <small>Best played on desktop · WASD to move · Mouse to look</small>
+  </section>
+  <aside class="paint-panel" id="paintPanel">
+    <div class="panel-head"><span>CAMOUFLAGE KIT</span><span class="live-dot"></span></div>
+    <p class="hint">Choose a pigment, then paint directly onto your character.</p>
+    <div class="swatches" id="swatches">
+      <button data-color="#6c7952" style="--swatch:#6c7952" aria-label="Moss"></button>
+      <button data-color="#9a8060" style="--swatch:#9a8060" aria-label="Sand"></button>
+      <button data-color="#555b60" style="--swatch:#555b60" aria-label="Stone"></button>
+      <button data-color="#a34f38" style="--swatch:#a34f38" aria-label="Terracotta"></button>
+      <button data-color="#d0c6a9" style="--swatch:#d0c6a9" aria-label="Ivory"></button>
+      <button data-color="#344b42" style="--swatch:#344b42" aria-label="Deep green"></button>
+      <button data-color="#b4a16c" style="--swatch:#b4a16c" aria-label="Ochre"></button>
+      <button data-color="#34343b" style="--swatch:#34343b" aria-label="Charcoal"></button>
+    </div>
+    <label class="brush-label" for="brush">BRUSH SIZE <output id="brushValue">18</output></label>
+    <input id="brush" type="range" min="6" max="48" value="18">
+    <button class="reset-paint" id="resetPaint">RESET PAINT ↺</button>
+    <div class="panel-foot">PAINT MODE <span>● READY</span></div>
+  </aside>
+  <div class="bottom-hud" id="bottomHud">
+    <div class="key-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE</span></div>
+    <div class="key-group"><kbd>SHIFT</kbd><span>SPRINT</span></div>
+    <div class="key-group"><kbd>SPACE</kbd><span>JUMP</span></div>
+    <div class="key-group"><kbd>DRAG</kbd><span>PAINT CHARACTER</span></div>
+  </div>
+  <div class="notice" id="notice">Click and drag over your character to paint.</div>
+  <div class="help-modal" id="helpModal">
+    <div class="help-card"><button class="close" id="closeHelp">×</button><div class="eyebrow">FIELD GUIDE</div><h2>How to play</h2><p><b>W A S D</b> — Move around the mansion</p><p><b>Mouse</b> — Look around (click the world first)</p><p><b>Shift</b> — Sprint &nbsp; <b>Space</b> — Jump</p><p><b>Paint panel</b> — Pick a colour, then drag across your character to camouflage it.</p><p class="muted">This is the first playable environment prototype. Multiplayer rounds, seekers and additional maps come next.</p></div>
+  </div>
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>
